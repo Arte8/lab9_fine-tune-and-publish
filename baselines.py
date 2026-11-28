@@ -1,4 +1,3 @@
-
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -77,11 +76,7 @@ def main() -> None:
                     zero_division=0,
                 )
 
-                print(
-                    f"{name}: "
-                    f"Accuracy={accuracy:.4f}, "
-                    f"Macro F1={macro_f1:.4f}"
-                )
+                print(f"{name}: Accuracy={accuracy:.4f}, Macro F1={macro_f1:.4f}")
 
 
 if __name__ == "__main__":
