@@ -1,4 +1,3 @@
-
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
@@ -10,13 +9,9 @@ SAMPLE_SIZES = (50, 100, 300)
 
 LABELS = ("account", "bike_fault", "billing", "station")
 
-LABEL_TO_ID = {
-    label: index for index, label in enumerate(LABELS)
-}
+LABEL_TO_ID = {label: index for index, label in enumerate(LABELS)}
 
-ID_TO_LABEL = {
-    index: label for label, index in LABEL_TO_ID.items()
-}
+ID_TO_LABEL = {index: label for label, index in LABEL_TO_ID.items()}
 
 
 def load_data() -> pd.DataFrame:
