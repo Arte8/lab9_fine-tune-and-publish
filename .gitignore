@@ -29,3 +29,18 @@ Thumbs.db
 *.log
 !reports/
 !reports/**
+
+# Trained model artifacts
+model/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+
+# Hugging Face cache
+.cache/
+huggingface_cache/
+
+# Credentials
+.env
+.env.*
