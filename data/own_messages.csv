@@ -1,0 +1,41 @@
+text,label
+"I forgot my password and cannot log in.",account
+"My account has been locked since yesterday.",account
+"How do I change my registered email address?",account
+"The registration page keeps giving me an error.",account
+"I never received my verification email.",account
+"Can you update the phone number on my profile?",account
+"I would like to permanently delete my membership.",account
+"My personal information is incorrect in the app.",account
+"Unable to recieve my authentication code.",account
+"Someone appears to be accessing my profile without permission.",account
+"The left pedal broke during my ride.",bike_fault
+"The handlebars are loose and difficult to control.",bike_fault
+"The rear tire was completely flat.",bike_fault
+"The bicycle seat keeps sliding down.",bike_fault
+"My brakes barely work when going downhill.",bike_fault
+"The chain came off halfway through my trip.",bike_fault
+"The front light does not turn on at night.",bike_fault
+"Cannot shift gears properly on this bike.",bike_fault
+"The front wheel looks bent and shakes while riding.",bike_fault
+"Theres a loud grinding noise coming from the bicycle.",bike_fault
+"I was charged twice for the same rental.",billing
+"My rental cost more than the advertised price.",billing
+"I am still waiting for my refund from last week.",billing
+"Why was I charged an additional membership fee?",billing
+"Please send me a receipt for yesterday's payment.",billing
+"There is an unfamiliar charge on my credit card.",billing
+"My promotional discount was not applied.",billing
+"I returned the bicycle on time but received a late fee.",billing
+"My security deposit has not been returned.",billing
+"My payment was declined but money was deducted.",billing
+"The docking station near campus is unavailable.",station
+"My bicycle is stuck inside the docking mechanism.",station
+"The touchscreen at the station is not responding.",station
+"There are no bikes available at this location.",station
+"Every docking space is occupied and I cannot return my bike.",station
+"The station location shown on the map is incorrect.",station
+"The docking lock appears to be damaged.",station
+"The entire station seems to be offline.",station
+"I returned my bike but the station did not register it.",station
+"The docking station entrance is blocked by construction.",station

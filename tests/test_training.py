@@ -1,4 +1,3 @@
-
 import pytest
 import torch
 
@@ -34,8 +33,7 @@ def test_encoder_weight_changes(
 
     initial_weights = {
         name: parameter.detach().cpu().clone()
-        for name, parameter
-        in initial_model.distilbert.named_parameters()
+        for name, parameter in initial_model.distilbert.named_parameters()
     }
 
     del initial_model
@@ -53,8 +51,7 @@ def test_encoder_weight_changes(
             initial_weights[name],
             parameter.detach().cpu(),
         )
-        for name, parameter
-        in model.distilbert.named_parameters()
+        for name, parameter in model.distilbert.named_parameters()
     )
 
     assert changed == should_change
@@ -100,7 +97,4 @@ def test_training_reproducibility(small_dataset):
         abs=1e-5,
     )
 
-    assert (
-        history1[0]["validation_accuracy"]
-        == history2[0]["validation_accuracy"]
-    )
+    assert history1[0]["validation_accuracy"] == history2[0]["validation_accuracy"]

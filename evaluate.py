@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 
@@ -19,9 +18,7 @@ REPORTS_DIR = Path("reports")
 def calculate_scores(actual, predicted):
     """Calculate classification performance metrics."""
     return {
-        "accuracy": float(
-            accuracy_score(actual, predicted)
-        ),
+        "accuracy": float(accuracy_score(actual, predicted)),
         "macro_f1": float(
             f1_score(
                 actual,

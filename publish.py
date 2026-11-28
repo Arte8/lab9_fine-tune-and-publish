@@ -1,4 +1,3 @@
-
 import argparse
 from pathlib import Path
 
@@ -22,9 +21,7 @@ def publish_model(repo_id, model_dir=MODEL_DIR):
 
     for filename in required_files:
         if not (model_dir / filename).is_file():
-            raise FileNotFoundError(
-                f"Missing model artifact: {filename}"
-            )
+            raise FileNotFoundError(f"Missing model artifact: {filename}")
 
     api = HfApi()
 
@@ -60,9 +57,7 @@ def publish_space(repo_id, model_repo_id):
 
     for filename in required_files:
         if not (SPACE_DIR / filename).is_file():
-            raise FileNotFoundError(
-                f"Missing Space artifact: {filename}"
-            )
+            raise FileNotFoundError(f"Missing Space artifact: {filename}")
 
     api = HfApi()
 
@@ -95,9 +90,7 @@ def publish_space(repo_id, model_repo_id):
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Publish Lakeshore Ticket Sorter"
-    )
+    parser = argparse.ArgumentParser(description="Publish Lakeshore Ticket Sorter")
 
     parser.add_argument(
         "--model-repo",

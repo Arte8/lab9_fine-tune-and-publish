@@ -1,4 +1,3 @@
-
 import os
 from functools import lru_cache
 
@@ -25,15 +24,11 @@ def get_model():
     """Load the published model and tokenizer."""
 
     if not MODEL_PATH:
-        raise RuntimeError(
-            "The MODEL environment variable is not configured."
-        )
+        raise RuntimeError("The MODEL environment variable is not configured.")
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
 
-    model = AutoModelForSequenceClassification.from_pretrained(
-        MODEL_PATH
-    )
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)
 
     model.to("cpu")
     model.eval()
@@ -74,10 +69,7 @@ def classify_ticket(message):
 
     predicted = max(scores, key=scores.get)
 
-    result = (
-        f"Predicted queue: {predicted}\n"
-        f"Confidence: {scores[predicted]:.2%}"
-    )
+    result = f"Predicted queue: {predicted}\nConfidence: {scores[predicted]:.2%}"
 
     return scores, result
 
