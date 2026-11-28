@@ -1,0 +1,12 @@
+# Temporary unpinned list. Run pin_dependencies.ps1 after installation.
+torch
+transformers
+accelerate
+tokenizers
+huggingface_hub
+safetensors
+gradio
+numpy
+pandas
+scikit-learn
+matplotlib
