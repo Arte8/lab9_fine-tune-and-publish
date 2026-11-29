@@ -8,8 +8,7 @@
 
 **Space:** https://huggingface.co/spaces/arte8/lakeshore-ticket-sorter
 
-Space deployment status: ZeroGPU build in progress.
-
+Space deployment status: Running on ZeroGPU.
 ## What it does
 
 The Lakeshore Ticket Sorter is a natural language processing application that automatically classifies bicycle-sharing customer support messages into four service queues:
@@ -175,8 +174,9 @@ Space: https://huggingface.co/spaces/arte8/lakeshore-ticket-sorter
 
 CPU Basic hosting returned HTTP 402 Payment Required. The application was subsequently configured for free ZeroGPU hosting.
 
-The ZeroGPU application files have been uploaded. Runtime verification is pending.
-
+The ZeroGPU application is deployed successfully, and live
+inference has been verified. GPU inference remains subject
+to Hugging Face usage quotas.
 Authentication credentials and trained model weights are excluded from the GitHub repository.
 
 ## Tests
