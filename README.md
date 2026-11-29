@@ -25,6 +25,7 @@ The project investigates whether fine-tuning a pretrained transformer provides m
 ### Environment setup
 
 ```bash
+git clone
 conda env create -f environment.yml
 conda activate lab09-fine-tune-and-publish
 python -m pip install -r requirements-dev.txt
