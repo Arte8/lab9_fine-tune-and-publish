@@ -2,14 +2,17 @@ import os
 from functools import lru_cache
 
 import gradio as gr
+import spaces
 import torch
 from transformers import (
     AutoModelForSequenceClassification,
     AutoTokenizer,
 )
 
-MODEL_PATH = os.environ.get("MODEL")
-MAX_LENGTH = 128
+MODEL_ID = os.environ.get(
+    "MODEL",
+    "arte8/lakeshore-ticket-sorter",
+)
 
 QUEUE_NAMES = {
     "account": "Account",
@@ -21,76 +24,82 @@ QUEUE_NAMES = {
 
 @lru_cache(maxsize=1)
 def get_model():
-    """Load the published model and tokenizer."""
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 
-    if not MODEL_PATH:
-        raise RuntimeError("The MODEL environment variable is not configured.")
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID)
 
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
+    model.eval()
 
-    model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)
+    return model, tokenizer
 
-    model.to("cpu")
     model.eval()
 
     return model, tokenizer
 
 
+@spaces.GPU
 def classify_ticket(message):
-    """Return queue probabilities and the predicted queue."""
-
     if not isinstance(message, str) or not message.strip():
         return {}, "Please enter a customer support message."
 
     model, tokenizer = get_model()
 
+    device = torch.device("cuda")
+    model = model.to(device)
+
     inputs = tokenizer(
         message.strip(),
-        truncation=True,
-        max_length=MAX_LENGTH,
         return_tensors="pt",
-    )
+        truncation=True,
+        max_length=128,
+    ).to(device)
 
-    with torch.inference_mode():
-        logits = model(**inputs).logits
-        probabilities = torch.softmax(
-            logits,
-            dim=-1,
-        )[0].tolist()
+    try:
+        with torch.inference_mode():
+            logits = model(**inputs).logits
+            probabilities = torch.softmax(logits, dim=-1)[0].cpu()
+    finally:
+        model.to("cpu")
 
     scores = {}
 
     for index, probability in enumerate(probabilities):
         label = model.config.id2label[index]
-
         display_name = QUEUE_NAMES.get(label, label)
-
         scores[display_name] = float(probability)
 
-    predicted = max(scores, key=scores.get)
+    predicted_queue = max(scores, key=scores.get)
+    confidence = scores[predicted_queue]
 
-    result = f"Predicted queue: {predicted}\nConfidence: {scores[predicted]:.2%}"
+    result = f"Predicted queue: {predicted_queue}\nConfidence: {confidence:.2%}"
 
     return scores, result
 
 
 def build_demo():
-    """Construct the public Gradio application."""
-
     with gr.Blocks(title="Lakeshore Ticket Sorter") as demo:
         gr.Markdown(
             """
 # Lakeshore Ticket Sorter
 
-AI-powered bicycle-sharing support ticket classification.
+AI-powered bicycle-sharing customer support classification.
 
 **Humber College | AIGC 5005 | Lab 09**
+
+This application uses a fully fine-tuned DistilBERT model
+trained on 300 synthetic customer support messages.
+
+### Model performance
+
+- Validation accuracy: 91.67%
+- Held-out test accuracy: 87.50%
+- Held-out test macro F1: 87.76%
 """
         )
 
         message = gr.Textbox(
             label="Customer support message",
-            placeholder="Describe your issue...",
+            placeholder="Describe your issue here...",
             lines=5,
         )
 
@@ -119,8 +128,8 @@ AI-powered bicycle-sharing support ticket classification.
         gr.Examples(
             examples=[
                 ["I cannot access my account."],
-                ["The bicycle has a broken pedal."],
-                ["My credit card was charged twice."],
+                ["The bicycle brakes are broken."],
+                ["I was charged twice for my rental."],
                 ["The docking station is not responding."],
             ],
             inputs=message,
@@ -130,11 +139,12 @@ AI-powered bicycle-sharing support ticket classification.
             """
 ### Limitations
 
-This model was trained on invented support messages.
-It is an educational prototype and may produce
-incorrect classifications.
+This model was trained on invented customer support data.
+Predictions may be incorrect for ambiguous, unfamiliar,
+or mixed-topic messages.
 
-Do not submit personal or confidential information.
+This application is an educational prototype and should
+not replace human review.
 """
         )
 
