@@ -29,6 +29,8 @@ git clone https://github.com/Arte8/lab9_fine-tune-and-publish
 
 from cloned root
 
+cd lab9_fine-tune-and-publish
+
 conda env create -f environment.yml
 conda activate lab09-fine-tune-and-publish
 python -m pip install -r requirements-dev.txt
